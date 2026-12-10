@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.9,
+              36.74
+            ],
+            [
+              -4.6,
+              36.74
+            ],
+            [
+              -4.6,
+              36.95
+            ],
+            [
+              -4.9,
+              36.95
+            ],
+            [
+              -4.9,
+              36.74
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "03-guadalhorce-medio",
+        "name": "Valle del Guadalhorce medio",
+        "priority": 2,
+        "color": "#f4a261",
+        "description": "Álora, Pizarra, Alozaina, Bobastro. Red densa de vías romanas y villae. Bobastro con sustrato prerromano. Presión agrícola media."
+      }
+    }
+  ]
+}

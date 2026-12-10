@@ -1,0 +1,264 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.65,
+              36.96
+            ],
+            [
+              -4.33,
+              36.96
+            ],
+            [
+              -4.33,
+              37.14
+            ],
+            [
+              -4.65,
+              37.14
+            ],
+            [
+              -4.65,
+              36.96
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "01-antequera",
+        "name": "Antequera y Archidona",
+        "priority": 1,
+        "color": "#e63946",
+        "description": "Depresión de Antequera-Archidona. Conjunto megalítico UNESCO (Menga, Viera, Romeral), Peña de los Enamorados, Singilia Barba, Anticaria, Torcal."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -5.2,
+              36.62
+            ],
+            [
+              -4.82,
+              36.62
+            ],
+            [
+              -4.82,
+              36.88
+            ],
+            [
+              -5.2,
+              36.88
+            ],
+            [
+              -5.2,
+              36.62
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "02-sierra-nieves-ronda",
+        "name": "Sierra de las Nieves y Serranía de Ronda Oeste",
+        "priority": 1,
+        "color": "#2a9d8f",
+        "description": "Parque Nacional Sierra de las Nieves y Serranía de Ronda Oeste. Acinipo (Ronda la Vieja), oppida ibéricos, dólmenes dispersos. Cubierta vegetal densa ideal para LiDAR."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.9,
+              36.74
+            ],
+            [
+              -4.6,
+              36.74
+            ],
+            [
+              -4.6,
+              36.95
+            ],
+            [
+              -4.9,
+              36.95
+            ],
+            [
+              -4.9,
+              36.74
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "03-guadalhorce-medio",
+        "name": "Valle del Guadalhorce medio",
+        "priority": 2,
+        "color": "#f4a261",
+        "description": "Álora, Pizarra, Alozaina, Bobastro. Red densa de vías romanas y villae. Bobastro con sustrato prerromano. Presión agrícola media."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.2,
+              36.76
+            ],
+            [
+              -3.82,
+              36.76
+            ],
+            [
+              -3.82,
+              36.98
+            ],
+            [
+              -4.2,
+              36.98
+            ],
+            [
+              -4.2,
+              36.76
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "04-axarquia-zafarraya",
+        "name": "Axarquía interior y Pasillo de Zafarraya",
+        "priority": 2,
+        "color": "#8338ec",
+        "description": "Sierra de Alhama, Tejeda, Almijara y pasillo de Zafarraya. Corredor prehistórico costa-interior. Cuevas Nerja y Boquete. Fenicios costeros con interior apenas explorado."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -5.38,
+              36.52
+            ],
+            [
+              -5.05,
+              36.52
+            ],
+            [
+              -5.05,
+              36.74
+            ],
+            [
+              -5.38,
+              36.74
+            ],
+            [
+              -5.38,
+              36.52
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "05-genal-guadiaro",
+        "name": "Valle del Genal y Guadiaro",
+        "priority": 3,
+        "color": "#ffbe0b",
+        "description": "Pueblos blancos del Genal y alto Guadiaro. Territorio turdetano-bástulo. Dólmenes dispersos conocidos. Pendientes extremas pueden generar ruido en el LRM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -5.1,
+              36.92
+            ],
+            [
+              -4.72,
+              36.92
+            ],
+            [
+              -4.72,
+              37.12
+            ],
+            [
+              -5.1,
+              37.12
+            ],
+            [
+              -5.1,
+              36.92
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "06-guadalteba",
+        "name": "Guadalteba, Campillos, Teba, Cañete",
+        "priority": 3,
+        "color": "#3a86ff",
+        "description": "Comarca del Guadalteba. Dólmenes, villae romanas, calzadas poco investigadas. Pantanos como referencia paisajística."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.52,
+              36.78
+            ],
+            [
+              -4.2,
+              36.78
+            ],
+            [
+              -4.2,
+              36.98
+            ],
+            [
+              -4.52,
+              36.98
+            ],
+            [
+              -4.52,
+              36.78
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "07-montes-malaga-comares",
+        "name": "Montes de Málaga, Comares, Colmenar",
+        "priority": 3,
+        "color": "#ff006e",
+        "description": "Montes de Málaga y pueblos del alfoz norte. Monte bajo poco prospectado. Posibles oppida menores y atalayas. Red de caminos antigua."
+      }
+    }
+  ]
+}

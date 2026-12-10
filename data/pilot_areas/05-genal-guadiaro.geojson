@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -5.38,
+              36.52
+            ],
+            [
+              -5.05,
+              36.52
+            ],
+            [
+              -5.05,
+              36.74
+            ],
+            [
+              -5.38,
+              36.74
+            ],
+            [
+              -5.38,
+              36.52
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "05-genal-guadiaro",
+        "name": "Valle del Genal y Guadiaro",
+        "priority": 3,
+        "color": "#ffbe0b",
+        "description": "Pueblos blancos del Genal y alto Guadiaro. Territorio turdetano-bástulo. Dólmenes dispersos conocidos. Pendientes extremas pueden generar ruido en el LRM."
+      }
+    }
+  ]
+}

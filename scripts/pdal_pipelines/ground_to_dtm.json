@@ -1,0 +1,24 @@
+{
+  "pipeline": [
+    { "type": "readers.las", "filename": "INPUT_PLACEHOLDER" },
+    {
+      "type": "filters.range",
+      "limits": "Classification[2:2],Classification[8:8]"
+    },
+    {
+      "type": "filters.outlier",
+      "method": "statistical",
+      "mean_k": 8,
+      "multiplier": 3.0
+    },
+    {
+      "type": "writers.gdal",
+      "filename": "OUTPUT_PLACEHOLDER",
+      "resolution": 0.5,
+      "output_type": "idw",
+      "window_size": 6,
+      "gdaldriver": "GTiff",
+      "gdalopts": "COMPRESS=DEFLATE,PREDICTOR=3,TILED=YES,BIGTIFF=IF_SAFER"
+    }
+  ]
+}

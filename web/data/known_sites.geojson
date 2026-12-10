@@ -1,0 +1,346 @@
+{
+  "type": "FeatureCollection",
+  "name": "known_sites",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5447,
+          37.0244
+        ]
+      },
+      "properties": {
+        "name": "Dolmen de Menga",
+        "period": "Neolítico/Calcolítico",
+        "type": "dolmen",
+        "confidence": "exact",
+        "note": "UNESCO"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5436,
+          37.0238
+        ]
+      },
+      "properties": {
+        "name": "Dolmen de Viera",
+        "period": "Neolítico/Calcolítico",
+        "type": "dolmen",
+        "confidence": "exact",
+        "note": "UNESCO"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5261,
+          37.0345
+        ]
+      },
+      "properties": {
+        "name": "Tholos de El Romeral",
+        "period": "Calcolítico/Bronce",
+        "type": "tholos",
+        "confidence": "exact",
+        "note": "UNESCO"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.4972,
+          37.0508
+        ]
+      },
+      "properties": {
+        "name": "Peña de los Enamorados",
+        "period": "Multi-período",
+        "type": "monte_sagrado",
+        "confidence": "exact",
+        "note": "UNESCO"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.6396,
+          37.0846
+        ]
+      },
+      "properties": {
+        "name": "Singilia Barba",
+        "period": "Romano",
+        "type": "ciudad_romana",
+        "confidence": "exact",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5611,
+          37.0193
+        ]
+      },
+      "properties": {
+        "name": "Anticaria (Antequera romana)",
+        "period": "Romano",
+        "type": "ciudad_romana",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5602,
+          37.0136
+        ]
+      },
+      "properties": {
+        "name": "Alcazaba de Antequera",
+        "period": "Medieval/Andalusí",
+        "type": "fortificacion",
+        "confidence": "exact",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.3881,
+          37.0971
+        ]
+      },
+      "properties": {
+        "name": "Castillo de Archidona",
+        "period": "Andalusí/Medieval",
+        "type": "fortificacion",
+        "confidence": "exact",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.545,
+          36.9569
+        ]
+      },
+      "properties": {
+        "name": "Torcal de Antequera",
+        "period": "Neolítico-Bronce",
+        "type": "habitat",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.2797,
+          36.8203
+        ]
+      },
+      "properties": {
+        "name": "Acinipo (Ronda la Vieja)",
+        "period": "Romano",
+        "type": "ciudad_romana",
+        "confidence": "exact",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.285,
+          36.68
+        ]
+      },
+      "properties": {
+        "name": "Dolmen del Chopo",
+        "period": "Neolítico",
+        "type": "dolmen",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.2653,
+          36.7047
+        ]
+      },
+      "properties": {
+        "name": "Cueva de la Pileta",
+        "period": "Paleolítico-Neolítico",
+        "type": "cueva",
+        "confidence": "exact",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.8294,
+          36.9031
+        ]
+      },
+      "properties": {
+        "name": "Bobastro (Mesas de Villaverde)",
+        "period": "Andalusí",
+        "type": "fortificacion",
+        "confidence": "exact",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.6319,
+          36.7097
+        ]
+      },
+      "properties": {
+        "name": "Cártama (Cartima romana)",
+        "period": "Romano",
+        "type": "ciudad_romana",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.8459,
+          36.762
+        ]
+      },
+      "properties": {
+        "name": "Cueva de Nerja",
+        "period": "Paleolítico-Bronce",
+        "type": "cueva",
+        "confidence": "exact",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.1308,
+          36.9281
+        ]
+      },
+      "properties": {
+        "name": "Cueva del Boquete de Zafarraya",
+        "period": "Paleolítico",
+        "type": "cueva",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.2808,
+          36.4458
+        ]
+      },
+      "properties": {
+        "name": "Lacipo (Casares)",
+        "period": "Romano",
+        "type": "ciudad_romana",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.17,
+          36.62
+        ]
+      },
+      "properties": {
+        "name": "Dolmen del Cerro de la Capellanía",
+        "period": "Neolítico",
+        "type": "dolmen",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.86,
+          36.94
+        ]
+      },
+      "properties": {
+        "name": "Necrópolis de Las Aguilillas",
+        "period": "Bronce",
+        "type": "necropolis",
+        "confidence": "approximate",
+        "note": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.91,
+          36.98
+        ]
+      },
+      "properties": {
+        "name": "Dolmen del Tesorillo de la Llaná",
+        "period": "Neolítico",
+        "type": "dolmen",
+        "confidence": "approximate",
+        "note": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.65,
+              36.96
+            ],
+            [
+              -4.33,
+              36.96
+            ],
+            [
+              -4.33,
+              37.14
+            ],
+            [
+              -4.65,
+              37.14
+            ],
+            [
+              -4.65,
+              36.96
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "01-antequera",
+        "name": "Antequera y Archidona",
+        "priority": 1,
+        "color": "#e63946",
+        "description": "Depresión de Antequera-Archidona. Conjunto megalítico UNESCO (Menga, Viera, Romeral), Peña de los Enamorados, Singilia Barba, Anticaria, Torcal."
+      }
+    }
+  ]
+}

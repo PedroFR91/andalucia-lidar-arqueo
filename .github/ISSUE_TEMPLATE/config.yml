@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discusiones generales
+    url: ../../discussions
+    about: Para ideas, metodología, bibliografía o conversación abierta.
+  - name: 📚 Documentación
+    url: ../../blob/main/docs/
+    about: Instalación, descarga de datos, protocolo de etiquetado.

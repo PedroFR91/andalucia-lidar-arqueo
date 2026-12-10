@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.52,
+              36.78
+            ],
+            [
+              -4.2,
+              36.78
+            ],
+            [
+              -4.2,
+              36.98
+            ],
+            [
+              -4.52,
+              36.98
+            ],
+            [
+              -4.52,
+              36.78
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "07-montes-malaga-comares",
+        "name": "Montes de Málaga, Comares, Colmenar",
+        "priority": 3,
+        "color": "#ff006e",
+        "description": "Montes de Málaga y pueblos del alfoz norte. Monte bajo poco prospectado. Posibles oppida menores y atalayas. Red de caminos antigua."
+      }
+    }
+  ]
+}

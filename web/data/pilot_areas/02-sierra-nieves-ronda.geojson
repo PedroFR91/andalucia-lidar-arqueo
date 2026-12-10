@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -5.2,
+              36.62
+            ],
+            [
+              -4.82,
+              36.62
+            ],
+            [
+              -4.82,
+              36.88
+            ],
+            [
+              -5.2,
+              36.88
+            ],
+            [
+              -5.2,
+              36.62
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "02-sierra-nieves-ronda",
+        "name": "Sierra de las Nieves y Serranía de Ronda Oeste",
+        "priority": 1,
+        "color": "#2a9d8f",
+        "description": "Parque Nacional Sierra de las Nieves y Serranía de Ronda Oeste. Acinipo (Ronda la Vieja), oppida ibéricos, dólmenes dispersos. Cubierta vegetal densa ideal para LiDAR."
+      }
+    }
+  ]
+}

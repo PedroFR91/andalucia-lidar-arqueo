@@ -1,0 +1,84 @@
+name: Deploy map to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'data/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync data into web/
+        run: |
+          mkdir -p web/data
+          cp -r data/*.geojson web/data/ 2>/dev/null || true
+          cp -r data/pilot_areas web/data/ 2>/dev/null || true
+          ls -la web/data/
+
+      - name: Compute stats
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, datetime
+          data_dir = pathlib.Path('web/data')
+          stats = {
+              "updated_at": datetime.datetime.utcnow().isoformat() + "Z",
+              "tiles_total": 0,
+              "tiles_reviewed": 0,
+              "tiles_in_review": 0,
+              "candidates": 0,
+              "verified": 0,
+          }
+          tiles = data_dir / "tiles_status.geojson"
+          if tiles.exists():
+              gj = json.loads(tiles.read_text())
+              for f in gj.get("features", []):
+                  stats["tiles_total"] += 1
+                  s = f.get("properties", {}).get("status", "pending")
+                  if s == "clean" or s == "reviewed":
+                      stats["tiles_reviewed"] += 1
+                  elif s == "in_review":
+                      stats["tiles_in_review"] += 1
+          for name, key in [("candidates.geojson", "candidates"),
+                            ("confirmed_finds.geojson", "verified")]:
+              p = data_dir / name
+              if p.exists():
+                  gj = json.loads(p.read_text())
+                  stats[key] = len(gj.get("features", []))
+          (data_dir / "stats.json").write_text(json.dumps(stats, indent=2))
+          print(json.dumps(stats, indent=2))
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
