@@ -47,7 +47,7 @@ from rasterio.features import geometry_mask, shapes
 from rasterio.merge import merge
 from rasterio.transform import from_origin
 from rasterio.windows import from_bounds
-from shapely.geometry import box, shape
+from shapely.geometry import Polygon, box, shape
 from shapely.ops import unary_union
 from pyproj import CRS as ProjCRS, Transformer
 
@@ -200,6 +200,7 @@ class Derived:
 
 def stretch(hs: np.ma.MaskedArray) -> np.ma.MaskedArray:
     data = hs.compressed()
+    data = data[data > 0]          # junto a huecos sin datos el sombreado vale 0
     if data.size == 0:
         return hs
     lo, hi = np.percentile(data, [1, 99])
@@ -228,6 +229,20 @@ def detect_spots(der: Derived, bounds, top: int, threshold: float = 0.25):
         return []
     # Unir trozos cercanos (un anillo o un recinto suele salir fragmentado).
     merged = unary_union([p.buffer(3.0) for p in pieces]).buffer(-3.0)
+    polys = list(getattr(merged, "geoms", [merged]))
+    # Un túmulo grande sale como anillo (el LRM solo resalta su borde):
+    # rellenar los huecos para puntuarlo como el disco que es. Solo si el
+    # disco sigue siendo de tamaño razonable; si no, un contorno grande
+    # (el borde de una meseta) se tragaría todo lo que tiene dentro.
+    filled = []
+    for p in polys:
+        if p.is_empty:
+            continue
+        disc = Polygon(p.exterior)
+        minx, miny, maxx, maxy = disc.bounds
+        small = disc.area <= 8000 and max(maxx - minx, maxy - miny) <= 150
+        filled.append(disc if small else p)
+    merged = unary_union(filled)
     polys = list(getattr(merged, "geoms", [merged]))
 
     tile_box = box(*bounds)
@@ -319,7 +334,10 @@ def fetch_wms(service, bounds, out_jpg: Path, px: int = 800) -> bool:
 
 def draw_sheet(der: Derived, tile_bounds_, spot, out_png: Path, orto_dir: Path,
                with_orto: bool) -> None:
-    half = float(np.clip(spot["size"] * 1.5, 100, 200))
+    if spot.get("window"):
+        half = float(np.clip(spot["window"] / 2, 50, 500))
+    else:
+        half = float(np.clip(spot["size"] * 1.5, 100, 200))
     b = (spot["x"] - half, spot["y"] - half, spot["x"] + half, spot["y"] + half)
     # Para los derivados, limitarse a lo que hay dentro de la tesela.
     rb = (max(b[0], tile_bounds_[0]), max(b[1], tile_bounds_[1]),
@@ -398,12 +416,17 @@ para la revisión, no hallazgos. La mayoría serán balsas, casas o afloramiento
 
 # --- principal ------------------------------------------------------------
 
-def parse_point(text: str) -> tuple[float, float]:
+def parse_point(text: str) -> tuple[float, float, float | None]:
+    """X,Y o X,Y,VENTANA (lado en metros de la ficha de ese punto)."""
     try:
-        x, y = (float(v) for v in text.split(","))
-        return x, y
+        values = [float(v) for v in text.split(",")]
+        if len(values) == 2:
+            return values[0], values[1], None
+        if len(values) == 3:
+            return values[0], values[1], values[2]
     except ValueError:
-        raise argparse.ArgumentTypeError(f"punto no válido: {text!r} (usa X,Y)")
+        pass
+    raise argparse.ArgumentTypeError(f"punto no válido: {text!r} (usa X,Y o X,Y,VENTANA)")
 
 
 def main() -> None:
@@ -414,7 +437,9 @@ def main() -> None:
     ap.add_argument("--top", type=int, default=12,
                     help="máximo de puntos destacados automáticos (def. 12)")
     ap.add_argument("--puntos", type=parse_point, nargs="*", default=[],
-                    metavar="X,Y", help="puntos extra para los que montar ficha")
+                    metavar="X,Y[,VENTANA]",
+                    help="puntos extra para los que montar ficha; VENTANA es el "
+                         "lado de la ficha en metros")
     ap.add_argument("--no-orto", action="store_true",
                     help="no descargar ortofotos del IGN")
     ap.add_argument("--fuente", choices=["auto", "mdt", "laz"], default="auto",
@@ -480,12 +505,12 @@ def main() -> None:
     spots = detect_spots(der, bounds, args.top)
     for s in spots:
         s["origen"] = "automático"
-    for x, y in args.puntos:
+    for x, y, window in args.puntos:
         if not (bounds[0] <= x <= bounds[2] and bounds[1] <= y <= bounds[3]):
             print(f"      punto {x:.0f},{y:.0f} fuera de la tesela: ignorado")
             continue
         spots.append(dict(x=x, y=y, size=60.0, area=0.0, relief=0.0, score=0.0,
-                          origen="manual"))
+                          origen="manual", window=window))
     for n, s in enumerate(spots, 1):
         s["n"] = n
     print(f"      {len(spots)} puntos")

@@ -1,0 +1,11 @@
+{
+  "descripcion": "Yacimientos catalogados y de localización pública que se usan para calibrar el sistema. 'ventana_m' es el lado de la ficha, no una medida del yacimiento.",
+  "sitios": [
+    {"nombre": "Dolmen de Menga", "clase": "dolmen", "lon": -4.548457, "lat": 37.024016, "ventana_m": 200, "fuente": "Wikidata Q1143218"},
+    {"nombre": "Dolmen de Viera", "clase": "dolmen", "lon": -4.549080, "lat": 37.023418, "ventana_m": 200, "fuente": "Wikidata Q963503"},
+    {"nombre": "Tholos de El Romeral", "clase": "tholos", "lon": -4.534944, "lat": 37.034444, "ventana_m": 250, "fuente": "Wikidata Q5812486"},
+    {"nombre": "Singilia Barba", "clase": "roman_city", "lon": -4.630521, "lat": 37.032479, "ventana_m": 400, "fuente": "Pleiades 256453"},
+    {"nombre": "Acinipo", "clase": "roman_city", "lon": -5.240011, "lat": 36.831921, "ventana_m": 700, "fuente": "Wikidata Q4674175"},
+    {"nombre": "Bobastro", "clase": "oppidum", "lon": -4.781370, "lat": 36.902327, "ventana_m": 600, "fuente": "Wikipedia (es), artículo «Bobastro»"}
+  ]
+}

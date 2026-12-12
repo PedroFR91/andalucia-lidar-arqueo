@@ -1,0 +1,61 @@
+{
+  "top": 12,
+  "aciertos": 4,
+  "total": 6,
+  "sitios": [
+    {
+      "nombre": "Dolmen de Menga",
+      "clase": "dolmen",
+      "tile": "362-4098",
+      "acierto": true,
+      "auto_n": 6,
+      "auto_dist": 16.050565593492507,
+      "error": null
+    },
+    {
+      "nombre": "Dolmen de Viera",
+      "clase": "dolmen",
+      "tile": "362-4098",
+      "acierto": false,
+      "auto_n": 6,
+      "auto_dist": 101.05976205014463,
+      "error": null
+    },
+    {
+      "nombre": "Tholos de El Romeral",
+      "clase": "tholos",
+      "tile": "362-4098",
+      "acierto": true,
+      "auto_n": 3,
+      "auto_dist": 3.973753208407766,
+      "error": null
+    },
+    {
+      "nombre": "Singilia Barba",
+      "clase": "roman_city",
+      "tile": "354-4098",
+      "acierto": true,
+      "auto_n": 3,
+      "auto_dist": 34.41147056441007,
+      "error": null
+    },
+    {
+      "nombre": "Acinipo",
+      "clase": "roman_city",
+      "tile": "300-4078",
+      "acierto": true,
+      "auto_n": 3,
+      "auto_dist": 20.37478757364757,
+      "error": null
+    },
+    {
+      "nombre": "Bobastro",
+      "clase": "oppidum",
+      "tile": "340-4084",
+      "acierto": false,
+      "auto_n": 9,
+      "auto_dist": 346.69066855759525,
+      "error": null
+    }
+  ]
+}

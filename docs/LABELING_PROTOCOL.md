@@ -24,6 +24,10 @@ La calidad del etiquetado es el factor más importante del proyecto.
 | quarry | Cantera, formas geométricas excavadas | variable |
 | uncertain | Anomalía topográfica de origen desconocido | variable |
 
+Antes de asignar una clase, compara con el [atlas de referencia](atlas/README.md):
+fichas de yacimientos catalogados (Menga, Viera, El Romeral, Singilia Barba,
+Acinipo, Bobastro) tal como se ven en nuestros derivados.
+
 ## Confusores (clase negativa dura)
 
 Etiquetar explícitamente para que el modelo no se confunda:
