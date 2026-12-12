@@ -136,7 +136,7 @@ KNOWN_SITES = [
      True, "UNESCO"),
     ("Peña de los Enamorados", "Multi-período", "monte_sagrado",
      -4.4972, 37.0508, True, "UNESCO"),
-    ("Singilia Barba", "Romano", "ciudad_romana", -4.6396, 37.0846, True, ""),
+    ("Singilia Barba", "Romano", "ciudad_romana", -4.6305, 37.0325, True, "Cortijo del Castillón; coord. Pleiades 256453"),
     ("Anticaria (Antequera romana)", "Romano", "ciudad_romana",
      -4.5611, 37.0193, False, ""),
     ("Alcazaba de Antequera", "Medieval/Andalusí", "fortificacion",

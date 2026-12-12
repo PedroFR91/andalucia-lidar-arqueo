@@ -75,8 +75,7 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.6396,
-          37.0846
+          -4.6305, 37.0325
         ]
       },
       "properties": {
@@ -84,7 +83,7 @@
         "period": "Romano",
         "type": "ciudad_romana",
         "confidence": "exact",
-        "note": ""
+        "note": "Cortijo del Castillón; coord. Pleiades 256453"
       }
     },
     {

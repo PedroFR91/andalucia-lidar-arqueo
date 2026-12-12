@@ -46,6 +46,19 @@ python scripts/02_process_lidar.py --input /ruta/a/laz/ --output /ruta/a/mdt/
 python scripts/03_derivatives.py   --input /ruta/a/mdt/ --output /ruta/a/derivados/
 ```
 
+### Vista 3D en Blender (opcional)
+
+```bash
+python scripts/05_export_3d.py --tile 354-4098 --data /ruta/a/datos \
+    --centro 354960,4099700 --lado 600 --nombre singilia-barba
+blender --background --python scripts/blender/build_terrain.py -- \
+    /ruta/a/datos/354-4098/3d/singilia-barba --exag 1 --realce 2
+```
+
+Genera `escena.blend` y dos renders (ortofoto y relieve en color). Con
+`--realce` distinto de 1 el relieve local está amplificado: no es la
+forma real del terreno y hay que decirlo al enseñar la imagen.
+
 ### 4. Revisar en QGIS
 
 Usa la configuración recomendada en [qgis/README.md](qgis/README.md).
