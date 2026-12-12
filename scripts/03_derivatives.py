@@ -38,6 +38,13 @@ def make_derivatives(mdt, out, wbt):
         output=str(out / f"{stem}_tpi.tif"), filterx=21, filtery=21)
     wbt.profile_curvature(dem=m,
         output=str(out / f"{stem}_profcurv.tif"))
+
+    # WhiteboxTools no lanza excepción si una herramienta falla: comprobar
+    # que cada derivado existe de verdad antes de darlo por bueno.
+    expected = ["hs_multi", "hs315", "slope", "lrm", "tpi", "profcurv"]
+    missing = [s for s in expected if not (out / f"{stem}_{s}.tif").exists()]
+    if missing:
+        raise RuntimeError("no se generaron: " + ", ".join(missing))
     print(f"  ✓ {stem}")
 
 
