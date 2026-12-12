@@ -22,26 +22,28 @@ un identificador tipo `352-4098` (coordenadas UTM30N de su esquina SW en km).
 - Un maintainer la asignará y pasará a `in_review` en el mapa.
 - Tienes **4 semanas** para completarla; si no, se libera.
 
-### 2. Descargar los datos
-
-Sigue [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Necesitas:
-
-- El LAZ del PNOA-LiDAR 2ª cobertura para esa tesela.
-- La ortofoto PNOA actual.
-- La ortofoto histórica del vuelo del 56 (muy útil).
-
-### 3. Procesar
+### 2. Descargar y procesar (un solo comando)
 
 ```bash
-# MDT
-python scripts/02_process_lidar.py \
-  --input  /ruta/a/laz/ \
-  --output /ruta/a/mdt/
+python scripts/04_review_tile.py --tile 352-4098 --data /ruta/a/datos
+```
 
-# Derivados (LRM, hillshade, TPI, etc.)
-python scripts/03_derivatives.py \
-  --input  /ruta/a/mdt/ \
-  --output /ruta/a/derivados/
+Descarga el LiDAR de la tesela, calcula el MDT y los derivados (LRM,
+hillshade, TPI…), dibuja vistas y paneles, propone puntos destacados y
+monta para cada uno una ficha con la ortofoto PNOA actual y el vuelo
+de 1956-57. Al terminar, abre `<datos>/<tesela>/index.html`.
+
+Los puntos destacados son una ayuda para no pasar nada por alto, no
+hallazgos: la mayoría serán balsas, casas o afloramientos. La revisión
+la haces tú. Detalles y fuentes en
+[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+
+### 3. Procesar por pasos (opcional)
+
+```bash
+python scripts/01_download_lidar.py --tile 352-4098 --data /ruta/a/datos
+python scripts/02_process_lidar.py --input /ruta/a/laz/ --output /ruta/a/mdt/
+python scripts/03_derivatives.py   --input /ruta/a/mdt/ --output /ruta/a/derivados/
 ```
 
 ### 4. Revisar en QGIS

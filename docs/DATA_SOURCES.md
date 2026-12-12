@@ -2,7 +2,28 @@
 
 El PNOA-LiDAR del IGN es gratuito y es la fuente de este proyecto.
 
-## Portal
+## Descarga automática (recomendada)
+
+```bash
+python scripts/04_review_tile.py --tile 370-4104 --data C:/lidar-arqueo-datos
+```
+
+Si la tesela no tiene datos en `<data>/<tesela>/`, el script baja la nube
+de puntos del **repositorio público de la REDIAM** (Junta de Andalucía),
+producto «PNOA LiDAR Andalucía 2020-21», en ficheros LAZ de 2×2 km:
+https://portalrediam.cica.es/descargas
+
+Para bajar solo el LAZ: `python scripts/01_download_lidar.py --tile ... --data ...`
+
+Ojo con los nombres: el proyecto identifica cada tesela por su esquina
+**suroeste**, y los ficheros PNOA llevan en el nombre la esquina **noroeste**.
+La tesela `370-4104` es el fichero `..._370-4106_...`. Los scripts ya lo
+tienen en cuenta.
+
+El Centro de Descargas del CNIG **bloquea las descargas automáticas**: no
+intentes saltarte esa protección. Lo que hay allí se baja a mano.
+
+## Descarga manual del CNIG
 
 **Centro de Descargas del CNIG**:
 https://centrodedescargas.cnig.es/CentroDescargas/buscadorCatalogo.do?codFamilia=LIDA
@@ -11,16 +32,18 @@ Requiere registro gratuito. Licencia CC-BY 4.0.
 
 ## Coberturas disponibles para Andalucía
 
-| Cobertura | Año       | Densidad    | Uso |
-|-----------|-----------|-------------|-----|
-| 1ª        | 2014-15   | 0.5 pts/m²  | Fallback |
-| 2ª        | 2022-23   | 2 pts/m²    | **Preferida** |
-| HD        | 2023+     | 5+ pts/m²   | Si está disponible |
+Nombres tal como aparecen en el catálogo del CNIG:
+
+| Cobertura | Años      | Uso |
+|-----------|-----------|-----|
+| 1ª        | 2008-2015 | Solo si no hay otra |
+| 2ª        | 2015-2021 | La que descarga el script (vuelo andaluz de 2020-21) |
+| 3ª        | 2022-2025 | **Preferida** donde esté publicada |
 
 ## Flujo de descarga
 
 1. Login en el portal.
-2. Buscador → producto "PNOA LiDAR 2ª Cobertura".
+2. Buscador → producto «LiDAR - 3ª Cobertura» o, si no hay, «LiDAR - 2ª Cobertura».
 3. Búsqueda por área: dibuja el rectángulo o sube el GeoJSON de la tesela.
 4. Añade teselas al carrito, descarga.
 
@@ -43,10 +66,15 @@ pdal info tesela.laz --filters.range.limits="Classification[2:2]" --stats
 
 Densidad de puntos suelo deseable: **>0.5 pts/m²** para MDT a 0.5 m.
 
-## Alternativa rápida: MDT05 preprocesado
+## Alternativa: MDT de 0,5 m ya calculado
 
-Si no quieres partir del LAZ, descarga directamente **MDT05** del mismo portal
-(MDT a 0.5 m ya calculado por el IGN).
+Si no quieres partir del LAZ, descarga a mano del mismo portal el producto
+**«MDT50 cm - 3ª cobertura»** (MDT a 0,5 m calculado por el IGN) y guarda
+el `.tif` en `<data>/<tesela>/mdt/`. `04_review_tile.py` lo usa con
+prioridad y solo recurre al LiDAR para lo que ese fichero no cubra (las
+hojas del CNIG no coinciden con las teselas de 2×2 km).
+
+No confundir con «MDT05», que es el de 5 m de la 1ª cobertura.
 
 ## Datos complementarios
 

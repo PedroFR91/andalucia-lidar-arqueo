@@ -38,8 +38,9 @@ Lee **[CONTRIBUTING.md](CONTRIBUTING.md)**. Resumen para ir rápido:
 
 1. Mira el mapa y elige una tesela de 2×2 km que esté sin adoptar.
 2. Abre un issue con la plantilla **"Adoptar tesela"** para reservarla.
-3. Descarga el LAZ correspondiente del [CNIG](https://centrodedescargas.cnig.es/).
-4. Procesa el MDT y los derivados (LRM, hillshade). Los scripts están en `scripts/`.
+3. Ejecuta `python scripts/04_review_tile.py --tile <ID> --data <carpeta>`:
+   descarga el LiDAR, calcula el MDT y los derivados (LRM, hillshade).
+4. Abre el `index.html` que genera, con vistas, paneles y puntos destacados.
 5. Revisa los derivados en QGIS buscando anomalías arqueológicas.
 6. Si ves algo interesante: abre un issue **"Reportar hallazgo"** con capturas.
 7. Si la tesela está limpia: PR en `data/tiles_status.geojson` cambiando su
@@ -81,7 +82,7 @@ andalucia-lidar-arqueo/
 │   ├── candidates.geojson     Propuestos por colaboradores
 │   ├── confirmed_finds.geojson   Validados
 │   └── stats.json          Contadores que muestra el mapa
-├── scripts/                Pipeline LAZ → MDT → derivados
+├── scripts/                Descarga → MDT → derivados → informe de tesela
 ├── docs/                   Manuales de instalación, descarga, etiquetado
 ├── qgis/                   Guía de montaje del proyecto QGIS
 └── web/                    Mapa de progreso (GitHub Pages)
