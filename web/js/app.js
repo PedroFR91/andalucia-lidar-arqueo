@@ -30,19 +30,19 @@ const map = L.map("map", {
 L.control.zoom({ position: "topright" }).addTo(map);
 L.control.scale({ metric: true, imperial: false, position: "bottomright" }).addTo(map);
 
-// Capa base oscura (sin etiquetas). Carto dark_nolabels.
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> · ' +
-    '&copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: "abcd",
-  maxZoom: 19,
-}).addTo(map);
-
-// Capa de etiquetas encima, para que no tapen las teselas iluminadas.
-const labelsLayer = L.tileLayer(
-  "https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",
-  { subdomains: "abcd", maxZoom: 19, pane: "overlayPane" }
+// Capa base: mapa del IGN (WMTS abierto, sin clave de API). Se oscurece
+// con un filtro CSS (.basemap-dark) para mantener el tema oscuro.
+L.tileLayer(
+  "https://www.ign.es/wmts/ign-base?service=WMTS&request=GetTile&version=1.0.0" +
+  "&layer=IGNBaseTodo&style=default&format=image/jpeg" +
+  "&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}",
+  {
+    attribution:
+      '&copy; <a href="https://www.ign.es/" target="_blank" rel="noopener">' +
+      "Instituto Geográfico Nacional</a> (CC BY 4.0)",
+    maxZoom: 19,
+    className: "basemap-dark",
+  }
 ).addTo(map);
 
 // Panes para ordenar z-index:

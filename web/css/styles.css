@@ -146,6 +146,10 @@ html, body {
 
 /* leaflet overrides */
 .leaflet-container { background: #060810; }
+/* Mapa base del IGN (claro) pasado a oscuro */
+.basemap-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.9) saturate(0.5);
+}
 .leaflet-popup-content-wrapper {
   background: var(--panel);
   color: var(--text);
