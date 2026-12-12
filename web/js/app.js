@@ -82,18 +82,21 @@ function styleTile(f) {
 
 function ptKnown(f, latlng) {
   return L.circleMarker(latlng, {
+    pane: "sitesPane",
     radius: 5, color: "#fff", weight: 1,
     fillColor: "#ffd166", fillOpacity: 0.9,
   });
 }
 function ptCandidate(f, latlng) {
   return L.circleMarker(latlng, {
+    pane: "sitesPane",
     radius: 6, color: "#fff", weight: 1,
     fillColor: "#ff9f1c", fillOpacity: 0.9,
   });
 }
 function ptVerified(f, latlng) {
   return L.circleMarker(latlng, {
+    pane: "sitesPane",
     radius: 7, color: "#fff", weight: 1.5,
     fillColor: "#06d6a0", fillOpacity: 0.95,
   });
